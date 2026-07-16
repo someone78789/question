@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="as">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>এটা প্ৰশ্ন ❤️</title>
+
+<style>
+body{
+    margin:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+    font-family:Arial,sans-serif;
+}
+
+.container{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
+h2{
+    color:#333;
+    margin-bottom:30px;
+}
+
+button{
+    padding:12px 28px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    margin:10px;
+}
+
+#yes{
+    background:#28a745;
+    color:white;
+    position:absolute;
+}
+
+#no{
+    background:#ff4d4d;
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>😔 অকল মইয়েই মেছেজ কৰি থাকিম নেকি?</h2>
+
+    <button id="yes">হয় 😔</button>
+    <button id="no" onclick="accepted()">নহয় ❤️</button>
+</div>
+
+<script>
+const yes = document.getElementById("yes");
+
+function moveButton(){
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 60);
+
+    yes.style.left = x + "px";
+    yes.style.top = y + "px";
+}
+
+yes.addEventListener("mouseover", moveButton);
+yes.addEventListener("touchstart", function(e){
+    e.preventDefault();
+    moveButton();
+});
+
+function accepted(){
+    document.body.innerHTML = `
+    <div style="display:flex;justify-content:center;align-items:center;height:100vh;padding:20px;font-size:32px;text-align:center;">
+        🥹 তেন্তে তুমিও মাজে মাজে মোক মেছেজ দিবা আকৌ... 🙃❤️
+    </div>`;
+}
+</script>
+
+</body>
+</html>
